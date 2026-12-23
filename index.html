@@ -228,7 +228,7 @@ h2{font-size:clamp(23px,min(7.5cqw,4.2cqh),42px);font-weight:normal;color:#ffdf9
 <article>
 <h2 tabindex="-1">Narodil sa nám Spasiteľ!</h2>
 <p>Nech je svetlom v našich tmách, nádejou v našich skúškach a láskou, ktorou sa navzájom obdarúvame.</p>
-<p><strong>Milostiplné a požehnané Vianoce vám zo srdca praje rodina&nbsp;Staškovanova.</strong></p>
+<p><strong>Milostiplné a požehnané Vianoce vám zo srdca praje rodina&nbsp;Staškovanová.</strong></p>
 <button id="again" aria-label="Znova" title="Znova"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.4 7M3 4v7h7"/></svg></button></article>
 </section><div id="flash"></div>
 <audio id="pipe" src="pistalka.mp3" preload="auto" loop playsinline></audio>
@@ -328,7 +328,11 @@ function showStar(){
  timer=setTimeout(()=>{
   target.hidden=true;target.disabled=true;
   if(!document.hidden)misses++;
-  if(misses===2)$('hint').textContent='Sleduj oblohu. Ďalšia hviezda sa ukáže inde.';
+  if(!document.hidden){
+   $('hint').textContent=misses%2
+    ? 'Sleduj oblohu. Ďalšia hviezda sa ukáže inde.'
+    : lines[0];
+  }
   timer=setTimeout(showStar,300+Math.random()*380);
  },duration);
 }
